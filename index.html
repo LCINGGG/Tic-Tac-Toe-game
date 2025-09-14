@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LC vs Aleeyah TicTac Toe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="normal">
+  <header class="topbar">
+    <div class="title">
+      <h1>LC vs Aleeyah</h1>
+      <p class="subtitle">TicTac Toe — choose your board & mode</p>
+    </div>
+
+    <div class="controls">
+      <label>
+        Board:
+        <select id="boardSizeSelect">
+          <option value="4">4 × 4 (4 in a row)</option>
+          <option value="5">5 × 5 (5 in a row)</option>
+        </select>
+      </label>
+
+      <label>
+        Mode:
+        <select id="modeSelect">
+          <option value="normal">Normal</option>
+          <option value="chaos">Chaos</option>
+          <option value="meme">Meme</option>
+        </select>
+      </label>
+
+      <button id="randomBtn">🎲 Random Start</button>
+      <button id="restartBtn">🔄 Restart</button>
+      <button id="helpBtn">❔ Help</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div id="boardContainer" class="board-container">
+      <div id="board" class="board" aria-label="game board"></div>
+    </div>
+
+    <aside class="sidebar">
+      <div id="status" class="status">Start → LC (X) goes first</div>
+
+      <div class="players">
+        <div class="player">
+          <div class="avatar white"></div>
+          <div class="meta">
+            <div class="name">LC</div>
+            <div class="role">X</div>
+          </div>
+        </div>
+
+        <div class="player">
+          <div class="avatar black"></div>
+          <div class="meta">
+            <div class="name">Aleeyah</div>
+            <div class="role">O</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scoreboard">
+        <div>LC: <span id="lcScore">0</span></div>
+        <div>Aleeyah: <span id="aleeyahScore">0</span></div>
+        <div>Draws: <span id="drawScore">0</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Help Overlay -->
+  <div id="helpOverlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>How to Play</h2>
+      <p>🎮 Choose a board size (4×4 or 5×5).</p>
+      <p>⚡ Select a game mode:</p>
+      <ul>
+        <li><b>Normal</b> – classic rules.</li>
+        <li><b>Chaos</b> – random twists like blocked cells & flips.</li>
+        <li><b>Meme</b> – funny sounds and rainbow background.</li>
+      </ul>
+      <p>🎉 First to connect 4 (or 5) in a row wins!</p>
+      <button id="closeHelp">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
